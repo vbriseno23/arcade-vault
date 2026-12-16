@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Plantilla de referencia (JSX con React global vía CDN), no es código de la app.
+    "references/**",
+    // Herramientas del repo, no es código de la app.
+    ".github/**",
   ]),
 ]);
 
