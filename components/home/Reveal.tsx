@@ -7,6 +7,8 @@ type Props = {
   className: string;
   /** Elemento a renderizar; por defecto "section". */
   as?: "section" | "div";
+  /** Para elementos decorativos, como el divisor de /acerca-de. */
+  "aria-hidden"?: boolean;
   children: ReactNode;
 };
 
@@ -18,6 +20,7 @@ type Props = {
 export default function Reveal({
   className,
   as: Tag = "section",
+  "aria-hidden": ariaHidden,
   children,
 }: Props) {
   // HTMLDivElement es asignable a Ref<HTMLElement>, así que sirve para ambos tags.
@@ -48,7 +51,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <Tag ref={ref} className={`${className} reveal`}>
+    <Tag ref={ref} className={`${className} reveal`} aria-hidden={ariaHidden}>
       {children}
     </Tag>
   );

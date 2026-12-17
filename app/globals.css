@@ -2613,7 +2613,12 @@
   .div-bar {
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--magenta),
+      transparent
+    );
   }
   .div-pixels {
     display: flex;
