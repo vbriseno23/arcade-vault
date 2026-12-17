@@ -1,14 +1,23 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { signIn, signOut } from "@/lib/session";
 
 type Tab = "in" | "up";
 
 export default function AuthForm() {
+  const searchParams = useSearchParams();
+  // ?modo=registro abre "CREAR CUENTA"; cualquier otro valor o ausente, "INICIAR SESIÓN".
+  const initialTab: Tab = searchParams.get("modo") === "registro" ? "up" : "in";
+  // key: al navegar entre /acceso y /acceso?modo=registro el formulario se
+  // remonta y abre la pestaña que indica la URL.
+  return <AuthFormPanel key={initialTab} initialTab={initialTab} />;
+}
+
+function AuthFormPanel({ initialTab }: { initialTab: Tab }) {
   const router = useRouter();
-  const [tab, setTab] = useState<Tab>("in");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [user, setUser] = useState("");
   const [pass, setPass] = useState("");
   const [email, setEmail] = useState("");
@@ -17,12 +26,12 @@ export default function AuthForm() {
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     signIn({ name: (user || "PLAYER1").toUpperCase().slice(0, 10) });
-    router.push("/");
+    router.push("/games");
   };
 
   const playAsGuest = () => {
     signOut();
-    router.push("/");
+    router.push("/games");
   };
 
   return (

@@ -30,7 +30,7 @@ export default function NotFound() {
         o vuelve a la biblioteca para elegir otro.
       </p>
 
-      <Link href="/" className="btn lg">
+      <Link href="/biblioteca" className="btn lg">
         VOLVER A LA BIBLIOTECA
       </Link>
     </div>
