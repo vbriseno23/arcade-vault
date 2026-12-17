@@ -1,6 +1,6 @@
 # SPEC 02 — Landing page (Home) de Arcade Vault
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-16
 > **Objective:** Portar la landing de `references/templates/home-about/home.jsx` a `/games` (con `/` redirigiendo allí), mover la Biblioteca a `/biblioteca` y añadir "Inicio" a la Nav, con datos mock fijos.

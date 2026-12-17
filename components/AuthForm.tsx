@@ -7,12 +7,17 @@ import { signIn, signOut } from "@/lib/session";
 type Tab = "in" | "up";
 
 export default function AuthForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   // ?modo=registro abre "CREAR CUENTA"; cualquier otro valor o ausente, "INICIAR SESIÓN".
-  const [tab, setTab] = useState<Tab>(
-    searchParams.get("modo") === "registro" ? "up" : "in",
-  );
+  const initialTab: Tab = searchParams.get("modo") === "registro" ? "up" : "in";
+  // key: al navegar entre /acceso y /acceso?modo=registro el formulario se
+  // remonta y abre la pestaña que indica la URL.
+  return <AuthFormPanel key={initialTab} initialTab={initialTab} />;
+}
+
+function AuthFormPanel({ initialTab }: { initialTab: Tab }) {
+  const router = useRouter();
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [user, setUser] = useState("");
   const [pass, setPass] = useState("");
   const [email, setEmail] = useState("");
