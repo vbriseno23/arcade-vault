@@ -1,3 +1,4 @@
+import ContactForm from "@/components/about/ContactForm";
 import HighlightIcon, {
   type HighlightIconKind,
 } from "@/components/about/HighlightIcon";
@@ -80,12 +81,7 @@ export default function AcercaDePage() {
             </div>
           </div>
 
-          {/* TODO(SPEC 03, paso 7): sustituir por <ContactForm />. */}
-          <div className="contact-form">
-            <div className="pixel text-[10px] text-ink-faint">
-              FORMULARIO — PRÓXIMAMENTE
-            </div>
-          </div>
+          <ContactForm />
         </div>
       </Reveal>
     </div>
