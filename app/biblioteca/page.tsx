@@ -1,6 +1,6 @@
 import Library from "@/components/Library";
 
-export default function Home() {
+export default function BibliotecaPage() {
   return (
     <div className="fade-in">
       <section className="av-hero">
