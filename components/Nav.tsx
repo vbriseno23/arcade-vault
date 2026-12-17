@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { signOut, useSession } from "@/lib/session";
 
-type Section = "biblioteca" | "salon" | "auth";
+type Section = "inicio" | "biblioteca" | "salon" | "auth";
 
 function activeSection(pathname: string): Section | null {
-  if (pathname === "/" || pathname.startsWith("/juegos/")) return "biblioteca";
+  if (pathname === "/games") return "inicio";
+  if (pathname === "/biblioteca" || pathname.startsWith("/juegos/"))
+    return "biblioteca";
   if (pathname.startsWith("/salon-de-la-fama")) return "salon";
   if (pathname.startsWith("/acceso")) return "auth";
   return null;
@@ -26,14 +28,17 @@ export default function Nav() {
   return (
     <>
       <nav className="av-nav">
-        <Link href="/" className="logo" onClick={close}>
+        <Link href="/games" className="logo" onClick={close}>
           <div className="logo-mark"></div>
           <div className="logo-text neon-cyan">
             ARCADE <span className="neon-magenta">VAULT</span>
           </div>
         </Link>
         <div className="links">
-          <Link href="/" className={cls("biblioteca")}>
+          <Link href="/games" className={cls("inicio")}>
+            Inicio
+          </Link>
+          <Link href="/biblioteca" className={cls("biblioteca")}>
             Biblioteca
           </Link>
           <Link href="/salon-de-la-fama" className={cls("salon")}>
@@ -74,7 +79,10 @@ export default function Nav() {
       ></div>
       <aside className={"av-mobile-panel" + (open ? " open" : "")}>
         <div className="pixel neon-cyan mb-4 text-[11px]">MENÚ</div>
-        <Link href="/" className={cls("biblioteca")} onClick={close}>
+        <Link href="/games" className={cls("inicio")} onClick={close}>
+          Inicio
+        </Link>
+        <Link href="/biblioteca" className={cls("biblioteca")} onClick={close}>
           Biblioteca
         </Link>
         <Link href="/salon-de-la-fama" className={cls("salon")} onClick={close}>
