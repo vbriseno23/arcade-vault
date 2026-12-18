@@ -5,6 +5,10 @@ import { useEffect, useRef, type ReactNode } from "react";
 type Props = {
   /** Clases de la sección además de "reveal": "home-section", "home-stats"… */
   className: string;
+  /** Elemento a renderizar; por defecto "section". */
+  as?: "section" | "div";
+  /** Para elementos decorativos, como el divisor de /acerca-de. */
+  "aria-hidden"?: boolean;
   children: ReactNode;
 };
 
@@ -13,8 +17,14 @@ type Props = {
  * con IntersectionObserver. Sin IntersectionObserver la muestra directamente.
  * La visibilidad sin JS y con prefers-reduced-motion la resuelve el CSS.
  */
-export default function Reveal({ className, children }: Props) {
-  const ref = useRef<HTMLElement>(null);
+export default function Reveal({
+  className,
+  as: Tag = "section",
+  "aria-hidden": ariaHidden,
+  children,
+}: Props) {
+  // HTMLDivElement es asignable a Ref<HTMLElement>, así que sirve para ambos tags.
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -41,8 +51,8 @@ export default function Reveal({ className, children }: Props) {
   }, []);
 
   return (
-    <section ref={ref} className={`${className} reveal`}>
+    <Tag ref={ref} className={`${className} reveal`} aria-hidden={ariaHidden}>
       {children}
-    </section>
+    </Tag>
   );
 }
