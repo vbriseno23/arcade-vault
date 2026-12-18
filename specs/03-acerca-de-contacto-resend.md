@@ -1,6 +1,6 @@
 # SPEC 03 — Página "Acerca de" con formulario de contacto vía Resend
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01, SPEC 02
 > **Date:** 2026-12-17
 > **Objective:** Portar `references/templates/home-about/about.jsx` a `/acerca-de` tal cual la plantilla, añadir "Acerca de" a la Nav y hacer que el formulario de contacto envíe un correo real al equipo mediante Resend desde una Server Action.
